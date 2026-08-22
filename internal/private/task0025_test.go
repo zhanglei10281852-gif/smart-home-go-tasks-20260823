@@ -1,0 +1,3 @@
+package private
+import("context";"testing";"time";"log/slog";"github.com/zhanglei10281852-gif/smart-home-grid/internal/app";"github.com/zhanglei10281852-gif/smart-home-grid/internal/domain/account";"github.com/zhanglei10281852-gif/smart-home-grid/internal/domain/device")
+func TestSmartHomeUsageReportIncludesIdleDevices(t *testing.T){r:=app.NewRegistry(slog.Default());ctx:=context.Background();_ = r.Store.CreateHome(ctx,account.Home{ID:"h",Name:"H",Version:1});_ = r.Store.CreateDevice(ctx,device.Device{ID:"idle",HomeID:"h"});rep,err:=r.BuildUsageReport(ctx,"h",time.Now().Add(-time.Hour),time.Now());if err!=nil{t.Fatal(err)};if len(rep.Rows)!=1{t.Fatalf("idle device omitted: %d",len(rep.Rows))}}
